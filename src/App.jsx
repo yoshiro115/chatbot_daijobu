@@ -55,18 +55,23 @@ function App() {
         })
       });
 
+      // console.log('Headers de la réponse:', Object.fromEntries(response.headers.entries()));
+      // const responseText = await response.text();
+      // console.log('Réponse brute du serveur:', responseText);
+      // console.log('Longueur de la réponse:', responseText.length);
+
       // si j'ai une erreur afficher un message d'erreur et son statut afin de situer le problem
       if (!response.ok) {
         throw new Error(`Erreur ${response.status}: ${response.statusText}`);
       }
 
     const data = await response.json();
-
+    console.log(data)
      if (data.success) {
         const botMessage = {
           id: Date.now() + 1,
           type: 'bot',
-          content: data.message,
+          content: data.full_message,
           timestamp: new Date()
         };
         setMessages(prev => [...prev, botMessage]);
